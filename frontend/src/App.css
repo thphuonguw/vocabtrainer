@@ -1,0 +1,26 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import './App.css'; // Đảm bảo bạn có tệp CSS này hoặc xóa dòng này
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Chuyển hướng từ trang gốc đến trang đăng nhập */}
+        <Route path="/" element={<Navigate to="/login" />} />
+        
+        {/* Định nghĩa route cho trang đăng nhập */}
+        <Route path="/login" element={<Login />} />
+        
+        {/* Định nghĩa route cho trang đăng ký */}
+        <Route path="/register" element={<Register />} />
+        
+        {/* Bạn có thể thêm các route khác ở đây, ví dụ: */}
+        {/* <Route path="/dashboard" element={<Dashboard />} /> */}
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
